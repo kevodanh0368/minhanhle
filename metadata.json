@@ -1,0 +1,6 @@
+{
+  "name": "Yearbook Invitations - Lê Minh Anh",
+  "description": "Thiệp mời kỉ yếu từ Lê Minh Anh - Chủ nhật, 27/12/2026 (9:00 - 11:00) tại THPT Quang Trung Đống Đa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

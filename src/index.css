@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #d9eafe;
+    color: #5a1a33;
+    font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Signature pastel baby-blue and white vertical stripes from the invitation card */
+.coquette-stripes {
+  background-color: #ffffff;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #ffffff 0px,
+    #ffffff 28px,
+    #cfe4fd 28px,
+    #cfe4fd 56px
+  );
+}
+
+/* Double-bordered dusty-rose stationery box matching the card's frame language */
+.stationery-box {
+  position: relative;
+  background-color: #ffffff;
+  border: 2.5px solid #c78f9f;
+  box-shadow:
+    0 18px 42px -18px rgba(90, 26, 51, 0.2),
+    0 4px 12px -4px rgba(199, 143, 159, 0.25);
+}
+
+.stationery-box-inner {
+  border: 2px dotted #d6a4b3;
+}
+
+.font-script {
+  font-family: 'Dancing Script', Georgia, cursive;
+}
+
+.font-ui {
+  font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+}
+
+/* Rose-filled title with crisp wine-plum outline echoing "Yearbook invitations" */
+.title-rose-outline {
+  color: #b7778c;
+  -webkit-text-stroke: 1.5px #5a1a33;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 rgba(90, 26, 51, 0.14);
+}
+
+/* Soft rose-blush metallic feel echoing "Lê Minh Anh" */
+.host-rose-gradient {
+  background: linear-gradient(180deg, #e7a7b1 0%, #c68395 55%, #9f5c71 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 1px rgba(90, 26, 51, 0.22));
+}
+
+/* Outlined dusty-rose date numeral echoing "27" */
+.date-rose-outline {
+  color: #cc92a3;
+  -webkit-text-stroke: 1.5px #5a1a33;
+  paint-order: stroke fill;
+  text-shadow: 2px 3px 0 rgba(90, 26, 51, 0.14);
+}
