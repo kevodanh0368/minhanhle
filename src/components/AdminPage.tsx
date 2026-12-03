@@ -76,7 +76,6 @@ export function AdminPage({
 
   const [loginUsername, setLoginUsername] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
   const [guests, setGuests] = useState<SavedGuest[]>(() => loadSavedGuests());
@@ -100,7 +99,7 @@ export function AdminPage({
         if (adminToken) {
           headers.Authorization = `Bearer ${adminToken}`;
         }
-        const res = await fetch('/api/admin/status', { headers });
+        const res = await fetch('/api/admin?action=status', { headers });
         if (!res.ok) {
           throw new Error('Không thể kiểm tra trạng thái đăng nhập.');
         }
@@ -113,7 +112,7 @@ export function AdminPage({
       } catch {
         if (!active) return;
         setAuthStatus({
-          configured: true,
+          configured: false,
           authenticated: false,
           username: null,
         });
@@ -126,7 +125,9 @@ export function AdminPage({
     return () => {
       active = false;
     };
-  }, [adminToken, onAdminTokenChange]);
+    // Only check status once on mount to avoid overwriting fresh login/setup state
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleAuthSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -141,14 +142,11 @@ export function AdminPage({
       return;
     }
 
-    if (isSetupMode && trimmedPass !== confirmPassword.trim()) {
-      setAuthError('Mật khẩu xác nhận không khớp.');
-      return;
-    }
-
     setAuthSubmitting(true);
     try {
-      const endpoint = isSetupMode ? '/api/admin/setup' : '/api/admin/login';
+      const endpoint = isSetupMode
+        ? '/api/admin?action=setup'
+        : '/api/admin?action=login';
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -160,16 +158,27 @@ export function AdminPage({
       const data = (await res.json()) as {
         token?: string;
         username?: string;
+        configured?: boolean;
         error?: string;
       };
 
       if (!res.ok || !data.token) {
-        if (res.status === 409 && isSetupMode) {
+        if (res.status === 409) {
+          const nextConfigured =
+            typeof data.configured === 'boolean'
+              ? data.configured
+              : isSetupMode;
           setAuthStatus({
-            configured: true,
+            configured: nextConfigured,
             authenticated: false,
             username: null,
           });
+          setAuthError(
+            nextConfigured
+              ? 'Tài khoản đã được thiết lập sẵn. Bấm Đăng nhập lại nhé.'
+              : 'Bấm "Thiết lập & Đăng nhập" để kích hoạt tài khoản và vào ngay.',
+          );
+          return;
         }
         setAuthError(
           data.error || 'Đăng nhập không thành công. Vui lòng thử lại.',
@@ -178,7 +187,6 @@ export function AdminPage({
       }
 
       setLoginPassword('');
-      setConfirmPassword('');
       setAuthStatus({
         configured: true,
         authenticated: true,
@@ -195,7 +203,7 @@ export function AdminPage({
   const handleLogout = async () => {
     if (adminToken) {
       try {
-        await fetch('/api/admin/logout', {
+        await fetch('/api/admin?action=logout', {
           method: 'POST',
           headers: { Authorization: `Bearer ${adminToken}` },
         });
@@ -375,12 +383,12 @@ export function AdminPage({
                   </div>
                   <h1 className="font-script text-4xl font-bold text-[#5a1a33]">
                     {isSetupMode
-                      ? 'Kích hoạt tài khoản Admin'
+                      ? 'Thiết lập & Đăng nhập'
                       : 'Đăng nhập Admin'}
                   </h1>
                   <p className="mt-1.5 text-xs font-semibold leading-relaxed text-[#8c5a6b]">
                     {isSetupMode
-                      ? 'Nhập số điện thoại người gửi làm tên đăng nhập và mật khẩu để kích hoạt quyền quản trị lần đầu.'
+                      ? 'Nhập số điện thoại người gửi (0983368863) làm tên đăng nhập và mật khẩu để mở khóa ngay.'
                       : 'Nhập tên đăng nhập và mật khẩu (số điện thoại người gửi) để quản lý khách mời.'}
                   </p>
                 </div>
@@ -401,7 +409,7 @@ export function AdminPage({
                       maxLength={60}
                       value={loginUsername}
                       onChange={(e) => setLoginUsername(e.target.value)}
-                      placeholder="Nhập số điện thoại người gửi..."
+                      placeholder="0983368863"
                       className="min-h-11 w-full rounded-xl border border-[#dfc0ca] bg-[#fdf8fa] px-3.5 py-2 text-sm font-semibold text-[#5a1a33] placeholder:text-[#b78f9c] focus:border-[#a9677b] focus:bg-white focus:outline-none"
                     />
                   </div>
@@ -444,28 +452,6 @@ export function AdminPage({
                     </div>
                   </div>
 
-                  {isSetupMode && (
-                    <div>
-                      <label
-                        htmlFor="admin-confirm-password"
-                        className="mb-1.5 block text-xs font-bold text-[#7e4c5c]"
-                      >
-                        Nhập lại mật khẩu
-                      </label>
-                      <input
-                        id="admin-confirm-password"
-                        type={showPassword ? 'text' : 'password'}
-                        autoComplete="new-password"
-                        required
-                        maxLength={100}
-                        value={confirmPassword}
-                        onChange={(e) => setConfirmPassword(e.target.value)}
-                        placeholder="Nhập lại mật khẩu để xác nhận..."
-                        className="min-h-11 w-full rounded-xl border border-[#dfc0ca] bg-[#fdf8fa] px-3.5 py-2 text-sm font-semibold text-[#5a1a33] placeholder:text-[#b78f9c] focus:border-[#a9677b] focus:bg-white focus:outline-none"
-                      />
-                    </div>
-                  )}
-
                   {authError && (
                     <p
                       role="alert"
@@ -484,7 +470,7 @@ export function AdminPage({
                     {authSubmitting
                       ? 'Đang xử lý...'
                       : isSetupMode
-                        ? 'Kích hoạt & Đăng nhập'
+                        ? 'Thiết lập & Đăng nhập'
                         : 'Đăng nhập'}
                   </button>
                 </form>

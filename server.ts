@@ -4,10 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { createServer as createViteServer } from 'vite';
-import loginHandler from './api/admin/login.ts';
-import logoutHandler from './api/admin/logout.ts';
-import setupHandler from './api/admin/setup.ts';
-import statusHandler from './api/admin/status.ts';
+import adminHandler from './api/admin.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
 const __filename = fileURLToPath(import.meta.url);
@@ -18,20 +15,12 @@ async function startServer(): Promise<void> {
   app.disable('x-powered-by');
   app.use(express.json({ limit: '64kb' }));
 
-  app.get('/api/admin/status', (req, res) => {
-    statusHandler(req, res);
+  app.all('/api/admin', (req, res) => {
+    void adminHandler(req, res);
   });
 
-  app.post('/api/admin/setup', (req, res) => {
-    void setupHandler(req, res);
-  });
-
-  app.post('/api/admin/login', (req, res) => {
-    void loginHandler(req, res);
-  });
-
-  app.post('/api/admin/logout', (req, res) => {
-    logoutHandler(req, res);
+  app.all('/api/admin/:action', (req, res) => {
+    void adminHandler(req, res);
   });
 
   app.use('/api', (_req, res) => {
