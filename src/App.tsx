@@ -55,9 +55,6 @@ export default function App() {
   const [inviteData, setInviteData] = useState<GuestInvitePayload | null>(() =>
     readInviteFromLocation(),
   );
-  const [schedule, setSchedule] = useState<CustomScheduleSlot>(() =>
-    getScheduleFromInvite(readInviteFromLocation()),
-  );
   const [activeTab, setActiveTab] = useState<MobileTab>('schedule');
 
   const syncFromUrl = useCallback(() => {
@@ -66,7 +63,6 @@ export default function App() {
     if (!admin) {
       const parsed = readInviteFromLocation();
       setInviteData(parsed);
-      setSchedule(getScheduleFromInvite(parsed));
     }
   }, []);
 
@@ -83,7 +79,6 @@ export default function App() {
     window.history.pushState({}, '', '/');
     setIsAdminRoute(false);
     setInviteData(null);
-    setSchedule(getScheduleFromInvite(null));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -98,7 +93,6 @@ export default function App() {
     window.history.pushState({}, '', `/?invite=${token}`);
     setIsAdminRoute(false);
     setInviteData(guest);
-    setSchedule(getScheduleFromInvite(guest));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -135,7 +129,7 @@ export default function App() {
       ? inviteData.name.trim()
       : INVITATION.defaultRecipient;
   const personalMessage = inviteData?.message?.trim() ?? '';
-  const suggestedSchedule = getScheduleFromInvite(inviteData);
+  const schedule = getScheduleFromInvite(inviteData);
 
   const reveal = (delay: number) =>
     prefersReducedMotion
@@ -198,7 +192,7 @@ export default function App() {
             onClick={() => jumpToDetails('schedule')}
             className="min-h-9 cursor-pointer rounded-xl bg-[#5a1a33] px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 text-white transition-colors hover:bg-[#732344] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5a1a33] sm:text-sm"
           >
-            Chọn giờ hẹn
+            Lưu lịch
           </button>
         </div>
       </header>
@@ -263,12 +257,7 @@ export default function App() {
               }`}
               {...reveal(0.08)}
             >
-              <ScheduleBox
-                recipient={recipient}
-                schedule={schedule}
-                adminSuggestedSchedule={suggestedSchedule}
-                onScheduleChange={setSchedule}
-              />
+              <ScheduleBox schedule={schedule} />
             </motion.div>
 
             <motion.div
