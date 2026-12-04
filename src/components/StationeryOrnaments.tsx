@@ -264,7 +264,7 @@ export function WatercolorButterfly({
 export function ArchedDateEmblem() {
   return (
     <div className="mx-auto w-full max-w-[330px] select-none">
-      <svg viewBox="0 0 340 184" className="h-auto w-full" role="img" aria-label="Sunday, December 27, 2026, 9 to 11 AM">
+      <svg viewBox="0 0 340 184" className="h-auto w-full" role="img" aria-label="Sunday, December 27, 2026, 10 to 11:30 AM">
         <defs>
           <path id="topDateArc" d="M 86 78 A 84 68 0 0 1 254 78" />
           <path id="bottomDateArc" d="M 90 112 A 80 56 0 0 0 250 112" />
@@ -284,20 +284,20 @@ export function ArchedDateEmblem() {
         </text>
 
         {/* Left wing: SUNDAY */}
-        <line x1="12" y1="74" x2="112" y2="74" stroke="#5a1a33" strokeWidth="1.6" />
+        <line x1="8" y1="74" x2="116" y2="74" stroke="#5a1a33" strokeWidth="1.6" />
         <text
           x="62"
           y="102"
           textAnchor="middle"
           fill="#b88495"
-          fontSize="18"
+          fontSize="17.5"
           fontWeight="700"
           letterSpacing="1.5"
           fontFamily="Quicksand, sans-serif"
         >
           SUNDAY
         </text>
-        <line x1="12" y1="118" x2="112" y2="118" stroke="#5a1a33" strokeWidth="1.6" />
+        <line x1="8" y1="118" x2="116" y2="118" stroke="#5a1a33" strokeWidth="1.6" />
 
         {/* Center date numeral: 27 */}
         <text
@@ -315,21 +315,21 @@ export function ArchedDateEmblem() {
           27
         </text>
 
-        {/* Right wing: 9 - 11AM */}
-        <line x1="228" y1="74" x2="328" y2="74" stroke="#5a1a33" strokeWidth="1.6" />
+        {/* Right wing: 10-11h30 AM */}
+        <line x1="224" y1="74" x2="332" y2="74" stroke="#5a1a33" strokeWidth="1.6" />
         <text
           x="278"
-          y="102"
+          y="101"
           textAnchor="middle"
           fill="#b88495"
-          fontSize="18"
+          fontSize="15.5"
           fontWeight="700"
-          letterSpacing="1"
+          letterSpacing="0.4"
           fontFamily="Quicksand, sans-serif"
         >
-          9 - 11AM
+          10-11h30 AM
         </text>
-        <line x1="228" y1="118" x2="328" y2="118" stroke="#5a1a33" strokeWidth="1.6" />
+        <line x1="224" y1="118" x2="332" y2="118" stroke="#5a1a33" strokeWidth="1.6" />
 
         {/* Curved "--2026--" */}
         <text

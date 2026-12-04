@@ -11,8 +11,8 @@ export interface GuestInvitePayload {
 
 export const DEFAULT_SCHEDULE = {
   date: '2026-12-27',
-  startTime: '09:00',
-  endTime: '11:00',
+  startTime: '10:00',
+  endTime: '11:30',
 } as const;
 
 function toBase64Url(input: string): string {
@@ -39,7 +39,7 @@ export function encodeGuestInvite(payload: GuestInvitePayload): string {
   const compact = {
     n: payload.name.trim(),
     m: payload.message.trim(),
-    d: payload.date || DEFAULT_SCHEDULE.date,
+    d: DEFAULT_SCHEDULE.date,
     s: payload.startTime || DEFAULT_SCHEDULE.startTime,
     e: payload.endTime || DEFAULT_SCHEDULE.endTime,
     t: (payload.scheduleNote ?? '').trim(),
@@ -61,10 +61,7 @@ export function decodeGuestInvite(token: string): GuestInvitePayload | null {
     return {
       name: typeof parsed.n === 'string' ? parsed.n.slice(0, 50) : '',
       message: typeof parsed.m === 'string' ? parsed.m.slice(0, 600) : '',
-      date:
-        typeof parsed.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(parsed.d)
-          ? parsed.d
-          : DEFAULT_SCHEDULE.date,
+      date: DEFAULT_SCHEDULE.date,
       startTime:
         typeof parsed.s === 'string' && /^\d{2}:\d{2}$/.test(parsed.s)
           ? parsed.s

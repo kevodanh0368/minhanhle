@@ -42,11 +42,10 @@ function calculateCountdown(isoDate: string, startTime: string): CountdownState 
 }
 
 const PRESET_SLOTS = [
-  { label: '09:00–09:30', startTime: '09:00', endTime: '09:30' },
-  { label: '09:30–10:00', startTime: '09:30', endTime: '10:00' },
   { label: '10:00–10:30', startTime: '10:00', endTime: '10:30' },
   { label: '10:30–11:00', startTime: '10:30', endTime: '11:00' },
-  { label: 'Cả buổi', startTime: '09:00', endTime: '11:00' },
+  { label: '11:00–11:30', startTime: '11:00', endTime: '11:30' },
+  { label: 'Cả buổi (10:00–11:30)', startTime: '10:00', endTime: '11:30' },
 ] as const;
 
 interface ScheduleBoxProps {
@@ -62,26 +61,25 @@ export function ScheduleBox({
   adminSuggestedSchedule,
   onScheduleChange,
 }: ScheduleBoxProps) {
+  const fixedDate = DEFAULT_SCHEDULE.date;
   const [countdown, setCountdown] = useState<CountdownState>(() =>
-    calculateCountdown(schedule.date, schedule.startTime),
+    calculateCountdown(fixedDate, schedule.startTime),
   );
-  const [showCustomInputs, setShowCustomInputs] = useState(
-    () =>
-      schedule.date !== DEFAULT_SCHEDULE.date ||
-      Boolean(schedule.note?.trim()),
+  const [showCustomInputs, setShowCustomInputs] = useState(() =>
+    Boolean(schedule.note?.trim()),
   );
   const [copiedSlot, setCopiedSlot] = useState(false);
 
   useEffect(() => {
-    setCountdown(calculateCountdown(schedule.date, schedule.startTime));
+    setCountdown(calculateCountdown(fixedDate, schedule.startTime));
     const timer = window.setInterval(() => {
-      setCountdown(calculateCountdown(schedule.date, schedule.startTime));
+      setCountdown(calculateCountdown(fixedDate, schedule.startTime));
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [schedule.date, schedule.startTime]);
+  }, [fixedDate, schedule.startTime]);
 
   const pad = (value: number) => String(value).padStart(2, '0');
-  const formattedDate = formatVietnameseDate(schedule.date);
+  const formattedDate = formatVietnameseDate(fixedDate);
 
   const handleCopySchedule = async () => {
     const notePart = schedule.note?.trim() ? ` (${schedule.note.trim()})` : '';
@@ -166,10 +164,9 @@ export function ScheduleBox({
               </button>
             </div>
 
-            <div className="mt-2 grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap">
+            <div className="mt-2 grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap">
               {PRESET_SLOTS.map((preset) => {
                 const active =
-                  schedule.date === DEFAULT_SCHEDULE.date &&
                   schedule.startTime === preset.startTime &&
                   schedule.endTime === preset.endTime;
                 return (
@@ -196,14 +193,14 @@ export function ScheduleBox({
               })}
             </div>
 
-            {/* Collapsible custom date/time/note */}
+            {/* Collapsible custom time & note (fixed single date 27/12/2026) */}
             <button
               type="button"
               onClick={() => setShowCustomInputs((prev) => !prev)}
               aria-expanded={showCustomInputs}
               className="mt-2.5 inline-flex cursor-pointer items-center gap-1 text-xs font-bold text-[#8c5a6b] transition-colors hover:text-[#5a1a33]"
             >
-              <span>Tùy chỉnh ngày, giờ khác &amp; ghi chú</span>
+              <span>Tùy chỉnh giờ khác &amp; ghi chú</span>
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform duration-150 ${
                   showCustomInputs ? 'rotate-180' : ''
@@ -213,27 +210,7 @@ export function ScheduleBox({
 
             {showCustomInputs && (
               <div className="mt-2.5 space-y-2 rounded-xl border border-dotted border-[#e2c6d0] bg-[#fdf8fa] p-3">
-                <div className="grid grid-cols-3 gap-2">
-                  <div>
-                    <label
-                      htmlFor="custom-date"
-                      className="mb-1 block text-[11px] font-bold text-[#7e4c5c]"
-                    >
-                      Ngày
-                    </label>
-                    <input
-                      id="custom-date"
-                      type="date"
-                      value={schedule.date}
-                      onChange={(e) =>
-                        onScheduleChange({
-                          ...schedule,
-                          date: e.target.value || DEFAULT_SCHEDULE.date,
-                        })
-                      }
-                      className="min-h-9 w-full rounded-lg border border-[#dfc0ca] bg-white px-2 py-1 text-xs font-bold tabular-nums text-[#5a1a33] focus:border-[#a9677b] focus:outline-none"
-                    />
-                  </div>
+                <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label
                       htmlFor="custom-start"
@@ -248,11 +225,12 @@ export function ScheduleBox({
                       onChange={(e) =>
                         onScheduleChange({
                           ...schedule,
+                          date: DEFAULT_SCHEDULE.date,
                           startTime:
                             e.target.value || DEFAULT_SCHEDULE.startTime,
                         })
                       }
-                      className="min-h-9 w-full rounded-lg border border-[#dfc0ca] bg-white px-2 py-1 text-xs font-bold tabular-nums text-[#5a1a33] focus:border-[#a9677b] focus:outline-none"
+                      className="min-h-9 w-full rounded-lg border border-[#dfc0ca] bg-white px-2.5 py-1 text-xs font-bold tabular-nums text-[#5a1a33] focus:border-[#a9677b] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -269,10 +247,11 @@ export function ScheduleBox({
                       onChange={(e) =>
                         onScheduleChange({
                           ...schedule,
+                          date: DEFAULT_SCHEDULE.date,
                           endTime: e.target.value || DEFAULT_SCHEDULE.endTime,
                         })
                       }
-                      className="min-h-9 w-full rounded-lg border border-[#dfc0ca] bg-white px-2 py-1 text-xs font-bold tabular-nums text-[#5a1a33] focus:border-[#a9677b] focus:outline-none"
+                      className="min-h-9 w-full rounded-lg border border-[#dfc0ca] bg-white px-2.5 py-1 text-xs font-bold tabular-nums text-[#5a1a33] focus:border-[#a9677b] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -283,10 +262,14 @@ export function ScheduleBox({
                   maxLength={140}
                   value={schedule.note ?? ''}
                   onChange={(e) =>
-                    onScheduleChange({ ...schedule, note: e.target.value })
+                    onScheduleChange({
+                      ...schedule,
+                      date: DEFAULT_SCHEDULE.date,
+                      note: e.target.value,
+                    })
                   }
                   aria-label="Ghi chú lịch hẹn cá nhân"
-                  placeholder="Ghi chú riêng (VD: Mình qua cổng lúc 9h30 nhé...)"
+                  placeholder="Ghi chú riêng (VD: Mình qua cổng lúc 10h30 nhé...)"
                   className="min-h-9 w-full rounded-lg border border-[#dfc0ca] bg-white px-2.5 py-1 text-xs font-semibold text-[#5a1a33] placeholder:text-[#b78f9c] focus:border-[#a9677b] focus:outline-none"
                 />
               </div>

@@ -39,7 +39,7 @@ function getScheduleFromInvite(
     };
   }
   return {
-    date: invite.date || DEFAULT_SCHEDULE.date,
+    date: DEFAULT_SCHEDULE.date,
     startTime: invite.startTime || DEFAULT_SCHEDULE.startTime,
     endTime: invite.endTime || DEFAULT_SCHEDULE.endTime,
     note: invite.scheduleNote ?? '',

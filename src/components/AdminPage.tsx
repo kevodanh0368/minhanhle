@@ -37,11 +37,10 @@ interface AdminAuthStatus {
 const ADMIN_STORAGE_KEY = 'yearbook_admin_guests_le_minh_anh_v1';
 
 const ADMIN_QUICK_SLOTS = [
-  { label: '09:00 – 09:30', startTime: '09:00', endTime: '09:30' },
-  { label: '09:30 – 10:00', startTime: '09:30', endTime: '10:00' },
   { label: '10:00 – 10:30', startTime: '10:00', endTime: '10:30' },
   { label: '10:30 – 11:00', startTime: '10:30', endTime: '11:00' },
-  { label: '09:00 – 11:00', startTime: '09:00', endTime: '11:00' },
+  { label: '11:00 – 11:30', startTime: '11:00', endTime: '11:30' },
+  { label: '10:00 – 11:30', startTime: '10:00', endTime: '11:30' },
 ] as const;
 
 function loadSavedGuests(): SavedGuest[] {
@@ -82,7 +81,6 @@ export function AdminPage({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
-  const [date, setDate] = useState<string>(DEFAULT_SCHEDULE.date);
   const [startTime, setStartTime] = useState<string>(DEFAULT_SCHEDULE.startTime);
   const [endTime, setEndTime] = useState<string>(DEFAULT_SCHEDULE.endTime);
   const [scheduleNote, setScheduleNote] = useState('');
@@ -232,7 +230,6 @@ export function AdminPage({
     setEditingId(null);
     setName('');
     setMessage('');
-    setDate(DEFAULT_SCHEDULE.date);
     setStartTime(DEFAULT_SCHEDULE.startTime);
     setEndTime(DEFAULT_SCHEDULE.endTime);
     setScheduleNote('');
@@ -251,7 +248,7 @@ export function AdminPage({
               ...g,
               name: cleanedName,
               message: message.trim(),
-              date,
+              date: DEFAULT_SCHEDULE.date,
               startTime,
               endTime,
               scheduleNote: scheduleNote.trim(),
@@ -265,7 +262,7 @@ export function AdminPage({
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         name: cleanedName,
         message: message.trim(),
-        date,
+        date: DEFAULT_SCHEDULE.date,
         startTime,
         endTime,
         scheduleNote: scheduleNote.trim(),
@@ -283,7 +280,6 @@ export function AdminPage({
     setEditingId(guest.id);
     setName(guest.name);
     setMessage(guest.message);
-    setDate(guest.date);
     setStartTime(guest.startTime);
     setEndTime(guest.endTime);
     setScheduleNote(guest.scheduleNote ?? '');
@@ -540,7 +536,7 @@ export function AdminPage({
                         maxLength={140}
                         value={scheduleNote}
                         onChange={(e) => setScheduleNote(e.target.value)}
-                        placeholder="Ví dụ: Hẹn cậu ở sân trường lúc 9h30 chụp riêng nhé"
+                        placeholder="Ví dụ: Hẹn cậu ở sân trường lúc 10h30 chụp riêng nhé"
                         className="min-h-11 w-full rounded-xl border border-[#dfc0ca] bg-[#fdf8fa] px-3.5 py-2 text-sm font-semibold text-[#5a1a33] placeholder:text-[#b78f9c] focus:border-[#a9677b] focus:bg-white focus:outline-none"
                       />
                     </div>
@@ -575,12 +571,11 @@ export function AdminPage({
                           className="h-4 w-4 text-[#c68e9e]"
                           aria-hidden="true"
                         />
-                        Điều chỉnh lịch hẹn gợi ý cho người này
+                        Giờ hẹn gợi ý · {INVITATION.dateLabelVi}
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {ADMIN_QUICK_SLOTS.map((slot) => {
                           const active =
-                            date === DEFAULT_SCHEDULE.date &&
                             startTime === slot.startTime &&
                             endTime === slot.endTime;
                           return (
@@ -588,7 +583,6 @@ export function AdminPage({
                               key={slot.label}
                               type="button"
                               onClick={() => {
-                                setDate(DEFAULT_SCHEDULE.date);
                                 setStartTime(slot.startTime);
                                 setEndTime(slot.endTime);
                               }}
@@ -605,24 +599,7 @@ export function AdminPage({
                       </div>
                     </div>
 
-                    <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                      <div>
-                        <label
-                          htmlFor="admin-date"
-                          className="mb-1 block text-xs font-bold text-[#7e4c5c]"
-                        >
-                          Ngày hẹn
-                        </label>
-                        <input
-                          id="admin-date"
-                          type="date"
-                          value={date}
-                          onChange={(e) =>
-                            setDate(e.target.value || DEFAULT_SCHEDULE.date)
-                          }
-                          className="min-h-10 w-full rounded-xl border border-[#dfc0ca] bg-white px-3 py-1.5 text-xs font-bold tabular-nums text-[#5a1a33] focus:border-[#a9677b] focus:outline-none"
-                        />
-                      </div>
+                    <div className="mt-3 grid grid-cols-2 gap-3">
                       <div>
                         <label
                           htmlFor="admin-start"
@@ -694,7 +671,7 @@ export function AdminPage({
                           onPreviewGuest({
                             name: name.trim(),
                             message: message.trim(),
-                            date,
+                            date: DEFAULT_SCHEDULE.date,
                             startTime,
                             endTime,
                             scheduleNote: scheduleNote.trim(),
@@ -767,7 +744,7 @@ export function AdminPage({
                           <span aria-hidden="true">·</span>
                           <span className="font-semibold tabular-nums">
                             {guest.startTime} – {guest.endTime},{' '}
-                            {formatVietnameseDate(guest.date)}
+                            {formatVietnameseDate(DEFAULT_SCHEDULE.date)}
                           </span>
                         </div>
 
