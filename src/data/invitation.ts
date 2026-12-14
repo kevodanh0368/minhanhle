@@ -5,10 +5,10 @@ export const INVITATION = {
   monthLabel: 'december',
   dayNumber: '27',
   year: '2026',
-  timeRange: '10-11h30 AM',
+  timeRange: '9h30-11h15 AM',
   dateLabelVi: 'Chủ nhật, 27/12/2026',
-  timeLabelVi: '10:00 – 11:30',
-  eventIsoStart: '2026-12-27T10:00:00+07:00',
+  timeLabelVi: '09:30 – 11:15',
+  eventIsoStart: '2026-12-27T09:30:00+07:00',
   venueName: 'THPT QUANG TRUNG ĐỐNG ĐA',
   venueAddress: 'Số 178 đường Láng, quận Đống Đa, Hà Nội',
   defaultRecipient: 'bạn',
@@ -40,8 +40,8 @@ function toUtcCalendarStamp(isoDate: string, timeHHmm: string): string {
 
 export function getGoogleCalendarUrl(slot?: CustomScheduleSlot): string {
   const date = '2026-12-27';
-  const startTime = slot?.startTime ?? '10:00';
-  const endTime = slot?.endTime ?? '11:30';
+  const startTime = slot?.startTime ?? '09:30';
+  const endTime = slot?.endTime ?? '11:15';
   const startStamp = toUtcCalendarStamp(date, startTime);
   const endStamp = toUtcCalendarStamp(date, endTime);
   const extraNote = slot?.note?.trim() ? ` Ghi chú: ${slot.note.trim()}.` : '';

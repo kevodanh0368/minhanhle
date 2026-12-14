@@ -3,16 +3,16 @@ export interface GuestInvitePayload {
   name: string;
   message: string;
   date: string; // YYYY-MM-DD, default 2026-12-27
-  startTime: string; // HH:mm, default 09:00
-  endTime: string; // HH:mm, default 11:00
+  startTime: string; // HH:mm, default 09:30
+  endTime: string; // HH:mm, default 11:15
   scheduleNote?: string;
   updatedAt?: string;
 }
 
 export const DEFAULT_SCHEDULE = {
   date: '2026-12-27',
-  startTime: '10:00',
-  endTime: '11:30',
+  startTime: '09:30',
+  endTime: '11:15',
 } as const;
 
 function toBase64Url(input: string): string {

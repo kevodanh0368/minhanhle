@@ -37,10 +37,10 @@ interface AdminAuthStatus {
 const ADMIN_STORAGE_KEY = 'yearbook_admin_guests_le_minh_anh_v1';
 
 const ADMIN_QUICK_SLOTS = [
-  { label: '10:00 – 10:30', startTime: '10:00', endTime: '10:30' },
-  { label: '10:30 – 11:00', startTime: '10:30', endTime: '11:00' },
-  { label: '11:00 – 11:30', startTime: '11:00', endTime: '11:30' },
-  { label: '10:00 – 11:30', startTime: '10:00', endTime: '11:30' },
+  { label: '09:30 – 10:05', startTime: '09:30', endTime: '10:05' },
+  { label: '10:05 – 10:40', startTime: '10:05', endTime: '10:40' },
+  { label: '10:40 – 11:15', startTime: '10:40', endTime: '11:15' },
+  { label: '09:30 – 11:15', startTime: '09:30', endTime: '11:15' },
 ] as const;
 
 function loadSavedGuests(): SavedGuest[] {
@@ -536,7 +536,7 @@ export function AdminPage({
                         maxLength={140}
                         value={scheduleNote}
                         onChange={(e) => setScheduleNote(e.target.value)}
-                        placeholder="Ví dụ: Hẹn cậu ở sân trường lúc 10h30 chụp riêng nhé"
+                        placeholder="Ví dụ: Hẹn cậu ở sân trường lúc 10h00 chụp riêng nhé"
                         className="min-h-11 w-full rounded-xl border border-[#dfc0ca] bg-[#fdf8fa] px-3.5 py-2 text-sm font-semibold text-[#5a1a33] placeholder:text-[#b78f9c] focus:border-[#a9677b] focus:bg-white focus:outline-none"
                       />
                     </div>

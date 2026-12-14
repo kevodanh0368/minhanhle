@@ -264,7 +264,7 @@ export function WatercolorButterfly({
 export function ArchedDateEmblem() {
   return (
     <div className="mx-auto w-full max-w-[330px] select-none">
-      <svg viewBox="0 0 340 184" className="h-auto w-full" role="img" aria-label="Sunday, December 27, 2026, 10 to 11:30 AM">
+      <svg viewBox="0 0 340 184" className="h-auto w-full" role="img" aria-label="Sunday, December 27, 2026, 9:30 to 11:15 AM">
         <defs>
           <path id="topDateArc" d="M 86 78 A 84 68 0 0 1 254 78" />
           <path id="bottomDateArc" d="M 90 112 A 80 56 0 0 0 250 112" />
@@ -315,19 +315,19 @@ export function ArchedDateEmblem() {
           27
         </text>
 
-        {/* Right wing: 10-11h30 AM */}
+        {/* Right wing: 9h30-11h15 AM */}
         <line x1="224" y1="74" x2="332" y2="74" stroke="#5a1a33" strokeWidth="1.6" />
         <text
           x="278"
-          y="101"
+          y="100.5"
           textAnchor="middle"
           fill="#b88495"
-          fontSize="15.5"
+          fontSize="14"
           fontWeight="700"
-          letterSpacing="0.4"
+          letterSpacing="0.2"
           fontFamily="Quicksand, sans-serif"
         >
-          10-11h30 AM
+          9h30-11h15 AM
         </text>
         <line x1="224" y1="118" x2="332" y2="118" stroke="#5a1a33" strokeWidth="1.6" />
 
